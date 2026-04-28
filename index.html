@@ -3,115 +3,366 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Checklist Entrada Cliente - Silveira</title>
+  <title>Checklist Entrada de Cliente | Silveira</title>
   <style>
-    body { font-family: Arial, sans-serif; margin: 0; background: #f5f6fa; }
-    header { background: #150e38; color: white; padding: 20px; display: flex; justify-content: space-between; align-items: center; }
-    header img { height: 50px; }
-    .container { max-width: 1000px; margin: 20px auto; padding: 20px; background: white; border-radius: 10px; }
-    h2 { color: #150e38; }
-    .section { margin-bottom: 20px; }
-    label { display: block; margin: 5px 0; }
-    input, select, textarea { width: 100%; padding: 8px; margin-top: 5px; margin-bottom: 10px; border-radius: 5px; border: 1px solid #ccc; }
-    .checkbox-group label { display: flex; align-items: center; gap: 10px; }
-    .progress { background: #ddd; border-radius: 10px; overflow: hidden; margin-bottom: 20px; }
-    .progress-bar { height: 20px; background: #b6976d; width: 0%; }
-    button { padding: 10px 15px; border: none; border-radius: 5px; cursor: pointer; }
-    .primary { background: #150e38; color: white; }
-    .secondary { background: #b6976d; color: white; }
+    :root{
+      --azul:#150e38;
+      --dourado:#b6976d;
+      --branco:#ffffff;
+      --fundo:#f4f5f8;
+      --texto:#1f2937;
+      --cinza:#e5e7eb;
+      --verde:#15803d;
+      --verde-bg:#dcfce7;
+      --vermelho:#b91c1c;
+      --vermelho-bg:#fee2e2;
+      --amarelo:#92400e;
+      --amarelo-bg:#fef3c7;
+    }
+
+    *{box-sizing:border-box}
+
+    body{
+      margin:0;
+      font-family:Arial, Helvetica, sans-serif;
+      background:var(--fundo);
+      color:var(--texto);
+    }
+
+    header{
+      background:var(--azul);
+      color:var(--branco);
+      padding:22px 32px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      border-bottom:5px solid var(--dourado);
+    }
+
+    header h1{margin:0;font-size:26px}
+    header p{margin:6px 0 0;font-size:14px;color:#ddd}
+    header img{height:58px;background:white;border-radius:6px;padding:4px}
+
+    .container{max-width:1180px;margin:26px auto;padding:0 20px 40px}
+
+    .panel{
+      background:var(--branco);
+      border-radius:18px;
+      padding:24px;
+      margin-bottom:22px;
+      box-shadow:0 8px 24px rgba(21,14,56,.08);
+      border:1px solid #eee;
+    }
+
+    .top-grid{display:grid;grid-template-columns:1.4fr .6fr;gap:22px;align-items:stretch}
+
+    h2{color:var(--azul);margin:0 0 18px;font-size:20px}
+    h3{color:var(--azul);margin:18px 0 12px;font-size:17px;border-left:4px solid var(--dourado);padding-left:10px}
+
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+    .grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+
+    label.field{font-size:13px;font-weight:bold;color:#374151;display:flex;flex-direction:column;gap:6px}
+
+    input,select,textarea{
+      width:100%;
+      border:1px solid var(--cinza);
+      border-radius:10px;
+      padding:11px 12px;
+      font-size:14px;
+      outline:none;
+      background:#fff;
+    }
+
+    input:focus,select:focus,textarea:focus{border-color:var(--dourado);box-shadow:0 0 0 3px rgba(182,151,109,.18)}
+    textarea{min-height:92px;resize:vertical}
+
+    .progress-card{background:var(--azul);color:white;border-radius:18px;padding:24px;display:flex;flex-direction:column;justify-content:center}
+    .progress-card strong{font-size:42px;line-height:1;color:var(--dourado)}
+    .progress-card span{font-size:14px;color:#ddd;margin-top:8px}
+
+    .progress{height:16px;background:#ddd;border-radius:999px;overflow:hidden;margin-top:16px}
+    .progress-bar{height:100%;width:0%;background:var(--dourado);transition:.3s}
+
+    .section-head{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:12px}
+    .badge{font-size:12px;font-weight:bold;padding:7px 10px;border-radius:999px;background:#eee;color:#333;white-space:nowrap}
+    .badge.ok{background:var(--verde-bg);color:var(--verde)}
+    .badge.pendente{background:var(--vermelho-bg);color:var(--vermelho)}
+
+    .checklist{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+    .check-item{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      border:1px solid var(--cinza);
+      border-radius:12px;
+      padding:12px;
+      background:#fff;
+      font-size:14px;
+      cursor:pointer;
+      transition:.2s;
+    }
+    .check-item:hover{border-color:var(--dourado)}
+    .check-item input{width:18px;height:18px;accent-color:var(--azul);margin:0;flex:0 0 auto}
+    .check-item.checked{background:var(--verde-bg);border-color:#86efac;color:#14532d}
+
+    .actions{position:sticky;bottom:0;background:rgba(244,245,248,.95);padding:16px 0;display:flex;gap:12px;justify-content:flex-end;backdrop-filter:blur(8px)}
+    button{border:0;border-radius:12px;padding:12px 16px;font-weight:bold;cursor:pointer;font-size:14px}
+    .primary{background:var(--azul);color:white}
+    .secondary{background:var(--dourado);color:white}
+    .outline{background:white;color:var(--azul);border:1px solid var(--cinza)}
+
+    .message{display:none;margin-top:16px;padding:14px;border-radius:12px;font-weight:bold;font-size:14px}
+    .message.ok{display:block;background:var(--verde-bg);color:var(--verde)}
+    .message.warn{display:block;background:var(--amarelo-bg);color:var(--amarelo)}
+    .message.error{display:block;background:var(--vermelho-bg);color:var(--vermelho)}
+
+    .summary{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:16px}
+    .summary div{background:#fafafa;border:1px solid #eee;border-radius:14px;padding:14px}
+    .summary small{display:block;color:#6b7280;font-size:12px;margin-bottom:5px}
+    .summary strong{color:var(--azul)}
+
+    @media(max-width:850px){.top-grid,.grid,.grid-2,.checklist,.summary{grid-template-columns:1fr}header{flex-direction:column;align-items:flex-start;gap:16px}.actions{flex-direction:column}button{width:100%}}
+
+    @media print{
+      body{background:white}
+      header{background:white;color:var(--azul);border-bottom:2px solid var(--dourado)}
+      .actions{display:none}
+      .panel,.progress-card{box-shadow:none;border:1px solid #ddd;break-inside:avoid}
+      .progress-card{background:white;color:var(--azul)}
+      button{display:none}
+    }
   </style>
 </head>
 <body>
+  <header>
+    <div>
+      <h1>Checklist de Entrada de Cliente</h1>
+      <p>Departamento Empresarial | Validação documental, parametrização e liberação interna</p>
+    </div>
+    <img src="image.png" alt="Silveira Contabilidade" />
+  </header>
 
-<header>
-  <div>
-    <h1>Checklist Entrada Cliente</h1>
-  </div>
-  <img src="image.png" alt="Logo" />
-</header>
+  <main class="container">
+    <section class="top-grid">
+      <div class="panel">
+        <h2>1. Identificação do Cliente</h2>
+        <div class="grid">
+          <label class="field">Nome da empresa<input id="nomeEmpresa" required></label>
+          <label class="field">CNPJ<input id="cnpj" placeholder="00.000.000/0000-00" required></label>
+          <label class="field">Categoria<select id="categoria" required><option value="">Selecione</option><option>Diamante</option><option>Ouro</option><option>Prata</option><option>Bronze</option></select></label>
+          <label class="field">Regime tributário<select id="regime" required><option value="">Selecione</option><option>Simples Nacional</option><option>Lucro Presumido</option><option>Lucro Real</option><option>MEI</option><option>Outro</option></select></label>
+          <label class="field">Tipo de entrada<select id="tipoEntrada" required><option value="">Selecione</option><option>Abertura</option><option>Transferência de contabilidade</option></select></label>
+          <label class="field">Data de início<input type="date" id="dataInicio" required></label>
+          <label class="field">Responsável pelo processo<input id="responsavelProcesso" required></label>
+        </div>
+      </div>
 
-<div class="container">
+      <div class="progress-card">
+        <span>Progresso geral</span>
+        <strong id="percentual">0%</strong>
+        <div class="progress"><div class="progress-bar" id="progressBar"></div></div>
+        <span id="contagem">0 de 0 itens concluídos</span>
+      </div>
+    </section>
 
-<div class="progress">
-  <div id="progressBar" class="progress-bar"></div>
-</div>
+    <section class="panel checklist-section" data-section="documental">
+      <div class="section-head"><h2>2. Validação Documental</h2><span class="badge pendente">Pendente</span></div>
+      <div class="checklist">
+        <label class="check-item"><input type="checkbox">Cartão CNPJ atualizado</label>
+        <label class="check-item"><input type="checkbox">Contrato social / última alteração</label>
+        <label class="check-item"><input type="checkbox">Documentos dos sócios, se necessário</label>
+        <label class="check-item"><input type="checkbox">Inscrição Estadual, se aplicável</label>
+        <label class="check-item"><input type="checkbox">Inscrição Municipal, se aplicável</label>
+        <label class="check-item"><input type="checkbox">Regime tributário confirmado</label>
+        <label class="check-item"><input type="checkbox">Certificado digital ativo ou procuração válida</label>
+        <label class="check-item"><input type="checkbox">Documentos da antiga contabilidade recebidos</label>
+      </div>
+    </section>
 
-<div class="section">
-  <h2>Identificação</h2>
-  <input placeholder="Nome da empresa" id="nome" />
-  <input placeholder="CNPJ" id="cnpj" />
-  <select id="categoria">
-    <option value="">Categoria</option>
-    <option>Diamante</option>
-    <option>Ouro</option>
-    <option>Prata</option>
-    <option>Bronze</option>
-  </select>
-  <select id="regime">
-    <option value="">Regime</option>
-    <option>Simples Nacional</option>
-    <option>Lucro Presumido</option>
-    <option>Lucro Real</option>
-  </select>
-</div>
+    <section class="panel checklist-section" data-section="parametrizacao">
+      <div class="section-head"><h2>3. Validação de Parametrização</h2><span class="badge pendente">Pendente</span></div>
+      <h3>SCI Único</h3>
+      <div class="checklist">
+        <label class="check-item"><input type="checkbox">Empresa cadastrada no SCI</label>
+        <label class="check-item"><input type="checkbox">Sócios cadastrados corretamente</label>
+        <label class="check-item"><input type="checkbox">Regime tributário correto</label>
+        <label class="check-item"><input type="checkbox">Natureza jurídica correta</label>
+      </div>
+      <h3>Acessórias</h3>
+      <div class="checklist">
+        <label class="check-item"><input type="checkbox">Empresa cadastrada no Acessórias</label>
+        <label class="check-item"><input type="checkbox">Responsáveis definidos</label>
+        <label class="check-item"><input type="checkbox">Obrigações vinculadas corretamente</label>
+      </div>
+      <h3>Solutions</h3>
+      <div class="checklist">
+        <label class="check-item"><input type="checkbox">Cliente cadastrado no Solutions</label>
+        <label class="check-item"><input type="checkbox">Dados gerais preenchidos</label>
+        <label class="check-item"><input type="checkbox">Vínculo com áreas internas realizado</label>
+      </div>
+    </section>
 
-<div class="section checkbox-group" id="checklist">
-  <h2>Checklist</h2>
-  <label><input type="checkbox" /> Cartão CNPJ</label>
-  <label><input type="checkbox" /> Contrato social</label>
-  <label><input type="checkbox" /> Documentos dos sócios</label>
-  <label><input type="checkbox" /> Inscrição Estadual</label>
-  <label><input type="checkbox" /> Inscrição Municipal</label>
-  <label><input type="checkbox" /> Regime confirmado</label>
-  <label><input type="checkbox" /> Certificado digital</label>
-  <label><input type="checkbox" /> Documentos da antiga contabilidade</label>
-</div>
+    <section class="panel checklist-section" data-section="documentos">
+      <div class="section-head"><h2>4. Organização de Documentos</h2><span class="badge pendente">Pendente</span></div>
+      <div class="checklist">
+        <label class="check-item"><input type="checkbox">Documentos salvos na pasta correta</label>
+        <label class="check-item"><input type="checkbox">Estrutura de pastas padronizada</label>
+        <label class="check-item"><input type="checkbox">Nomeação dos arquivos padronizada</label>
+        <label class="check-item"><input type="checkbox">Documentos acessíveis ao time</label>
+      </div>
+    </section>
 
-<div class="section">
-  <h2>Pendências</h2>
-  <textarea id="pendencias"></textarea>
-</div>
+    <section class="panel checklist-section" data-section="liberacao">
+      <div class="section-head"><h2>5. Liberação do Processo</h2><span class="badge pendente">Pendente</span></div>
+      <div class="checklist">
+        <label class="check-item"><input type="checkbox">Checklist 100% concluído</label>
+        <label class="check-item"><input type="checkbox">Sem pendências críticas</label>
+        <label class="check-item"><input type="checkbox">Informações validadas</label>
+        <label class="check-item"><input type="checkbox">Cadastro completo nos sistemas</label>
+      </div>
+    </section>
 
-<div class="section">
-  <h2>Status Final</h2>
-  <select id="status">
-    <option value="">Selecione</option>
-    <option>Aprovado</option>
-    <option>Aprovado com ressalvas</option>
-    <option>Reprovado</option>
-  </select>
-</div>
+    <section class="panel">
+      <h2>6. Pendências, Observações e Controle Final</h2>
+      <div class="grid-2">
+        <label class="field">Pendências identificadas<textarea id="pendencias" placeholder="Descreva pendências, se houver."></textarea></label>
+        <label class="field">Observações finais obrigatórias<textarea id="observacoes" placeholder="Registre a conclusão da validação."></textarea></label>
+      </div>
+      <div class="grid">
+        <label class="field">Responsável pela validação<input id="responsavelValidacao"></label>
+        <label class="field">Data da validação<input type="date" id="dataValidacao"></label>
+        <label class="field">Status final<select id="statusFinal"><option value="">Selecione</option><option>Aprovado</option><option>Aprovado com ressalvas</option><option>Reprovado</option></select></label>
+      </div>
+      <div class="summary">
+        <div><small>Empresa</small><strong id="resEmpresa">-</strong></div>
+        <div><small>Categoria</small><strong id="resCategoria">-</strong></div>
+        <div><small>Status</small><strong id="resStatus">-</strong></div>
+        <div><small>Validação</small><strong id="resValidacao">Pendente</strong></div>
+      </div>
+      <div id="message" class="message"></div>
+    </section>
 
-<button class="primary" onclick="validar()">Validar</button>
-<button class="secondary" onclick="window.print()">Exportar PDF</button>
+    <div class="actions">
+      <button class="outline" onclick="reiniciar()">Reiniciar</button>
+      <button class="secondary" onclick="salvarLocal()">Salvar checklist</button>
+      <button class="outline" onclick="window.print()">Exportar PDF</button>
+      <button class="primary" onclick="validarChecklist()">Validar checklist</button>
+    </div>
+  </main>
 
-</div>
+  <script>
+    const checkboxes = [...document.querySelectorAll('input[type="checkbox"]')];
+    const progressBar = document.getElementById('progressBar');
+    const percentual = document.getElementById('percentual');
+    const contagem = document.getElementById('contagem');
+    const message = document.getElementById('message');
 
-<script>
-  const checkboxes = document.querySelectorAll("#checklist input");
-  const progressBar = document.getElementById("progressBar");
+    function atualizarTudo(){
+      const total = checkboxes.length;
+      const marcados = checkboxes.filter(cb => cb.checked).length;
+      const percent = total ? Math.round((marcados / total) * 100) : 0;
+      progressBar.style.width = percent + '%';
+      percentual.textContent = percent + '%';
+      contagem.textContent = `${marcados} de ${total} itens concluídos`;
 
-  checkboxes.forEach(cb => cb.addEventListener("change", updateProgress));
+      checkboxes.forEach(cb => cb.closest('.check-item').classList.toggle('checked', cb.checked));
 
-  function updateProgress() {
-    const total = checkboxes.length;
-    const checked = [...checkboxes].filter(c => c.checked).length;
-    const percent = (checked / total) * 100;
-    progressBar.style.width = percent + "%";
-  }
+      document.querySelectorAll('.checklist-section').forEach(section => {
+        const checks = [...section.querySelectorAll('input[type="checkbox"]')];
+        const done = checks.every(cb => cb.checked);
+        const badge = section.querySelector('.badge');
+        badge.textContent = done ? 'Concluído' : 'Pendente';
+        badge.className = done ? 'badge ok' : 'badge pendente';
+      });
 
-  function validar() {
-    const pendencias = document.getElementById("pendencias").value;
-    const status = document.getElementById("status").value;
-
-    if (status === "Aprovado" && pendencias.trim() !== "") {
-      alert("Não pode aprovar com pendências.");
-      return;
+      document.getElementById('resEmpresa').textContent = document.getElementById('nomeEmpresa').value || '-';
+      document.getElementById('resCategoria').textContent = document.getElementById('categoria').value || '-';
+      document.getElementById('resStatus').textContent = document.getElementById('statusFinal').value || '-';
     }
 
-    alert("Checklist validado com sucesso.");
-  }
-</script>
+    function camposObrigatoriosPreenchidos(){
+      const ids = ['nomeEmpresa','cnpj','categoria','regime','tipoEntrada','dataInicio','responsavelProcesso','observacoes','responsavelValidacao','dataValidacao','statusFinal'];
+      return ids.every(id => document.getElementById(id).value.trim() !== '');
+    }
 
+    function mostrarMensagem(tipo, texto){
+      message.className = 'message ' + tipo;
+      message.textContent = texto;
+    }
+
+    function validarChecklist(){
+      atualizarTudo();
+      const total = checkboxes.length;
+      const marcados = checkboxes.filter(cb => cb.checked).length;
+      const pendencias = document.getElementById('pendencias').value.trim();
+      const status = document.getElementById('statusFinal').value;
+
+      if(!camposObrigatoriosPreenchidos()){
+        document.getElementById('resValidacao').textContent = 'Incompleta';
+        mostrarMensagem('error','Preencha todos os campos obrigatórios antes de validar.');
+        return;
+      }
+
+      if(status === 'Aprovado' && marcados < total){
+        document.getElementById('resValidacao').textContent = 'Bloqueada';
+        mostrarMensagem('error','Não é possível aprovar: existem itens obrigatórios pendentes no checklist.');
+        return;
+      }
+
+      if(status === 'Aprovado' && pendencias !== ''){
+        document.getElementById('resValidacao').textContent = 'Bloqueada';
+        mostrarMensagem('error','Não é possível aprovar com pendências descritas. Use “Aprovado com ressalvas” ou “Reprovado”.');
+        return;
+      }
+
+      if(status === 'Aprovado com ressalvas' && pendencias === ''){
+        document.getElementById('resValidacao').textContent = 'Atenção';
+        mostrarMensagem('warn','Para aprovar com ressalvas, descreva as pendências ou ressalvas identificadas.');
+        return;
+      }
+
+      document.getElementById('resValidacao').textContent = 'Validado';
+      mostrarMensagem('ok','Checklist validado com sucesso.');
+    }
+
+    function salvarLocal(){
+      const dados = {};
+      document.querySelectorAll('input, select, textarea').forEach((el, i) => {
+        if(el.type === 'checkbox') dados['checkbox_' + i] = el.checked;
+        else dados[el.id] = el.value;
+      });
+      localStorage.setItem('checklistEntradaClienteSilveira', JSON.stringify(dados));
+      mostrarMensagem('ok','Checklist salvo neste navegador.');
+    }
+
+    function carregarLocal(){
+      const salvo = localStorage.getItem('checklistEntradaClienteSilveira');
+      if(!salvo) return;
+      const dados = JSON.parse(salvo);
+      document.querySelectorAll('input, select, textarea').forEach((el, i) => {
+        if(el.type === 'checkbox') el.checked = !!dados['checkbox_' + i];
+        else if(dados[el.id]) el.value = dados[el.id];
+      });
+      atualizarTudo();
+    }
+
+    function reiniciar(){
+      if(!confirm('Deseja reiniciar o checklist?')) return;
+      document.querySelectorAll('input, select, textarea').forEach(el => {
+        if(el.type === 'checkbox') el.checked = false;
+        else el.value = '';
+      });
+      localStorage.removeItem('checklistEntradaClienteSilveira');
+      document.getElementById('resValidacao').textContent = 'Pendente';
+      mostrarMensagem('warn','Checklist reiniciado.');
+      atualizarTudo();
+    }
+
+    document.querySelectorAll('input, select, textarea').forEach(el => el.addEventListener('input', atualizarTudo));
+    checkboxes.forEach(cb => cb.addEventListener('change', atualizarTudo));
+    carregarLocal();
+    atualizarTudo();
+  </script>
 </body>
 </html>
