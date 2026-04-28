@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Checklist Entrada Cliente - Silveira</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; background: #f5f6fa; }
+    header { background: #150e38; color: white; padding: 20px; display: flex; justify-content: space-between; align-items: center; }
+    header img { height: 50px; }
+    .container { max-width: 1000px; margin: 20px auto; padding: 20px; background: white; border-radius: 10px; }
+    h2 { color: #150e38; }
+    .section { margin-bottom: 20px; }
+    label { display: block; margin: 5px 0; }
+    input, select, textarea { width: 100%; padding: 8px; margin-top: 5px; margin-bottom: 10px; border-radius: 5px; border: 1px solid #ccc; }
+    .checkbox-group label { display: flex; align-items: center; gap: 10px; }
+    .progress { background: #ddd; border-radius: 10px; overflow: hidden; margin-bottom: 20px; }
+    .progress-bar { height: 20px; background: #b6976d; width: 0%; }
+    button { padding: 10px 15px; border: none; border-radius: 5px; cursor: pointer; }
+    .primary { background: #150e38; color: white; }
+    .secondary { background: #b6976d; color: white; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>Checklist Entrada Cliente</h1>
+  </div>
+  <img src="image.png" alt="Logo" />
+</header>
+
+<div class="container">
+
+<div class="progress">
+  <div id="progressBar" class="progress-bar"></div>
+</div>
+
+<div class="section">
+  <h2>Identificação</h2>
+  <input placeholder="Nome da empresa" id="nome" />
+  <input placeholder="CNPJ" id="cnpj" />
+  <select id="categoria">
+    <option value="">Categoria</option>
+    <option>Diamante</option>
+    <option>Ouro</option>
+    <option>Prata</option>
+    <option>Bronze</option>
+  </select>
+  <select id="regime">
+    <option value="">Regime</option>
+    <option>Simples Nacional</option>
+    <option>Lucro Presumido</option>
+    <option>Lucro Real</option>
+  </select>
+</div>
+
+<div class="section checkbox-group" id="checklist">
+  <h2>Checklist</h2>
+  <label><input type="checkbox" /> Cartão CNPJ</label>
+  <label><input type="checkbox" /> Contrato social</label>
+  <label><input type="checkbox" /> Documentos dos sócios</label>
+  <label><input type="checkbox" /> Inscrição Estadual</label>
+  <label><input type="checkbox" /> Inscrição Municipal</label>
+  <label><input type="checkbox" /> Regime confirmado</label>
+  <label><input type="checkbox" /> Certificado digital</label>
+  <label><input type="checkbox" /> Documentos da antiga contabilidade</label>
+</div>
+
+<div class="section">
+  <h2>Pendências</h2>
+  <textarea id="pendencias"></textarea>
+</div>
+
+<div class="section">
+  <h2>Status Final</h2>
+  <select id="status">
+    <option value="">Selecione</option>
+    <option>Aprovado</option>
+    <option>Aprovado com ressalvas</option>
+    <option>Reprovado</option>
+  </select>
+</div>
+
+<button class="primary" onclick="validar()">Validar</button>
+<button class="secondary" onclick="window.print()">Exportar PDF</button>
+
+</div>
+
+<script>
+  const checkboxes = document.querySelectorAll("#checklist input");
+  const progressBar = document.getElementById("progressBar");
+
+  checkboxes.forEach(cb => cb.addEventListener("change", updateProgress));
+
+  function updateProgress() {
+    const total = checkboxes.length;
+    const checked = [...checkboxes].filter(c => c.checked).length;
+    const percent = (checked / total) * 100;
+    progressBar.style.width = percent + "%";
+  }
+
+  function validar() {
+    const pendencias = document.getElementById("pendencias").value;
+    const status = document.getElementById("status").value;
+
+    if (status === "Aprovado" && pendencias.trim() !== "") {
+      alert("Não pode aprovar com pendências.");
+      return;
+    }
+
+    alert("Checklist validado com sucesso.");
+  }
+</script>
+
+</body>
+</html>
